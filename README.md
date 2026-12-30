@@ -114,30 +114,6 @@ python3 app.py
 | `docs/superpowers/specs/` | 已公开的功能设计文档 |
 | `design_document.md` | 原始设计说明 |
 
-### 发布与提交身份
-
-公开 `main` 只包含维护者匿名身份（GitHub noreply）的快照提交，不推送本地私有历史。请遵循 [提交者身份规范](docs/COMMIT-IDENTITY.md)，并在本机一次性启用钩子：
-
-```bash
-git config user.name  'TJangun'
-git config user.email '91322917+TJangun@users.noreply.github.com'
-git config core.hooksPath .githooks
-```
-
-首次推送前，在 GitHub 新建空仓库并添加远端：
-
-```bash
-git remote add origin git@github.com:<你的账号>/<仓库名>.git
-git push -u origin main
-```
-
-之后的每次发布（脚本会先跑测试、检查禁发文件、把相对 `origin/main` 的改动压成一个快照提交，用允许身份提交并只推送 `main`）：
-
-```bash
-python3 scripts/release.py --dry-run --message "release: ..."
-python3 scripts/release.py --message "release: ..."
-```
-
 ### License
 
 [MIT](LICENSE)
@@ -192,25 +168,6 @@ Open <http://127.0.0.1:8052>, then configure your own model provider and API key
 ```
 
 Tests use an in-memory SQLite database and need no live database or network. See [README 中文](#中文) for the project layout.
-
-### Publishing and commit identity
-
-Public `main` contains curated snapshot commits authored with the maintainer's GitHub noreply identity; local private history is never pushed. Follow [docs/COMMIT-IDENTITY.md](docs/COMMIT-IDENTITY.md) and enable the repository hooks:
-
-```bash
-git config user.name  'TJangun'
-git config user.email '91322917+TJangun@users.noreply.github.com'
-git config core.hooksPath .githooks
-```
-
-After pointing `origin` at an empty GitHub repository, release with:
-
-```bash
-python3 scripts/release.py --dry-run --message "release: ..."
-python3 scripts/release.py --message "release: ..."
-```
-
-The script runs tests, rejects tracked local data, squashes the tree since `origin/main` into one snapshot commit under the allowed identity, and pushes only `main`.
 
 ### License
 
