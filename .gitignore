@@ -1,0 +1,28 @@
+# Local / personal data: never publish
+storage/
+.backup/
+.superpowers/
+.claude/
+manual_doc/
+docs/superpowers/plans/
+docs/vision-page-translation.md
+weekly_recsys_arxiv_ids.*
+.env
+.env.*
+*.db
+*.sqlite
+*.sqlite3
+*.pdf
+
+# Local runtime / noise
+__pycache__/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+*.pyc
+.worktrees/
+.venv/
+venv/
+.DS_Store
+*.log
+*.tmp
